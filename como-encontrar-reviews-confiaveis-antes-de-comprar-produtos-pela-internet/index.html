@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Encontrar Reviews Confiáveis Antes de Comprar Produtos pela Internet - Asterisco Lab</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://asteriscolab.digital/como-encontrar-reviews-confiaveis-antes-de-comprar-produtos-pela-internet/" />
+    
+    
+    
+    
+    <link rel="icon" href="/static/uploads/asterisco-lab-icone-favicon.webp?v=1788665402" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/static/uploads/asterisco-lab-icone-favicon.webp?v=1788665402">
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #c4170c !important;
+            --accent-hover: #9c1209 !important;
+            --accent-dark: #750d07 !important;
+        }
+    </style>
+    
+
+    <meta name="google-site-verification" content="15RAt_WE-uHgczd-m4jcbiXv-mnJW32m5AW7eCC5Rxo" />
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <img src="/static/uploads/asteriscolab_logoh-colorida-branco.png" alt="Asterisco Lab">
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Asterisco Lab
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/analises/" style="color:#ffffff;">Análises</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/analises/">Análises</a>
+        
+            <a href="/categoria/aplicativos/">Aplicativos</a>
+        
+            <a href="/categoria/fixo/">Fixo</a>
+        
+            <a href="/categoria/lancamentos/">Lançamentos</a>
+        
+            <a href="/categoria/mundo-digital/">Mundo Digital</a>
+        
+            <a href="/categoria/noticias/">Notícias</a>
+        
+            <a href="/categoria/outros/">Outros</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Como Encontrar Reviews Confiáveis Antes de Comprar Produtos pela Internet</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/afonso-aguiar/" style="color: var(--accent-color);">Afonso Aguiar</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-10-28" style="color: var(--text-muted);">
+                        28/10/2026 18:32
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/como-encontrar-reviews-confiaveis-antes-de-comprar-produtos-pela-internet.webp?v=1793212344" alt="Como Encontrar Reviews Confiáveis Antes de Comprar Produtos pela Internet">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>Comprar pela internet tornou-se parte essencial do cotidiano de milh&otilde;es de pessoas ao redor do mundo. A conveni&ecirc;ncia de adquirir produtos sem sair de casa, aliada &agrave; variedade quase infinita de op&ccedil;&otilde;es, faz do com&eacute;rcio eletr&ocirc;nico uma escolha preferida. No entanto, essa facilidade tamb&eacute;m traz um desafio significativo: como saber se o produto que est&aacute; sendo comprado corresponde &agrave;s expectativas? A resposta para essa quest&atilde;o est&aacute; nas <strong>reviews confi&aacute;veis</strong>, que auxiliam o consumidor a tomar decis&otilde;es mais informadas e seguras.</p>
+<h2>A Import&acirc;ncia Das Reviews Na Decis&atilde;o De Compra</h2>
+<p>Antes de clicar no bot&atilde;o de "finalizar compra", muitas pessoas buscam opini&otilde;es de outros consumidores para entender a qualidade, durabilidade e funcionalidade dos produtos. Reviews s&atilde;o essenciais porque oferecem uma vis&atilde;o real e pr&aacute;tica sobre o uso do item, muitas vezes destacando pontos que n&atilde;o aparecem nas descri&ccedil;&otilde;es oficiais.</p>
+<p>Entretanto, o grande volume de avalia&ccedil;&otilde;es dispon&iacute;veis pode confundir em vez de ajudar. Com a prolifera&ccedil;&atilde;o de avalia&ccedil;&otilde;es falsas, influenciadas por interesses comerciais ou simplesmente mal fundamentadas, garantir a <strong>confiabilidade das reviews</strong> torna-se imprescind&iacute;vel para evitar frustra&ccedil;&otilde;es e preju&iacute;zos.</p>
+<h2>Como Identificar Reviews Confi&aacute;veis</h2>
+<p>Encontrar avalia&ccedil;&otilde;es verdadeiras e relevantes exige aten&ccedil;&atilde;o a alguns crit&eacute;rios e pr&aacute;ticas que facilitam a filtragem das informa&ccedil;&otilde;es. Antes de confiar cegamente no que est&aacute; escrito, &eacute; fundamental analisar certos aspectos que indicam a autenticidade e a utilidade daquele conte&uacute;do.</p>
+<h3>Verifique a Autenticidade do Avaliador</h3>
+<p>Um dos primeiros passos para reconhecer uma avalia&ccedil;&atilde;o confi&aacute;vel &eacute; observar o perfil do usu&aacute;rio que a escreveu. Avalia&ccedil;&otilde;es feitas por perfis com hist&oacute;rico consistente, que j&aacute; avaliaram outros produtos e possuem fotos ou v&iacute;deos reais, tendem a ser mais confi&aacute;veis do que aquelas feitas por contas rec&eacute;m-criadas ou an&ocirc;nimas.</p>
+<p>Al&eacute;m disso, coment&aacute;rios que trazem detalhes espec&iacute;ficos sobre o uso do produto, dificuldades enfrentadas e solu&ccedil;&atilde;o de problemas indicam uma experi&ecirc;ncia genu&iacute;na, diferente de avalia&ccedil;&otilde;es gen&eacute;ricas e superficiais.</p>
+<h3>Analise a Quantidade e a Diversidade das Reviews</h3>
+<p>Avalia&ccedil;&otilde;es em grande quantidade e de diferentes perfis de consumidores ajudam a formar um panorama mais completo sobre o produto. Se a maioria das opini&otilde;es aponta para a mesma dire&ccedil;&atilde;o, seja positiva ou negativa, &eacute; um indicativo forte da qualidade real do item.</p>
+<p>Por outro lado, quando as reviews s&atilde;o poucas e todas muito semelhantes, &eacute; motivo para desconfiar. A diversidade tamb&eacute;m &eacute; importante: opini&otilde;es que destacam diferentes aspectos, como acabamento, funcionalidade, atendimento p&oacute;s-venda, entre outros, enriquecem a compreens&atilde;o geral.</p>
+<h3>Aten&ccedil;&atilde;o aos Coment&aacute;rios Extremamente Positivos ou Negativos</h3>
+<p>Avalia&ccedil;&otilde;es que exageram nos elogios ou nas cr&iacute;ticas podem ser tendenciosas. Coment&aacute;rios muito elogiosos, sem apontar qualquer ponto negativo, podem ter sido escritos por vendedores ou pessoas contratadas para promover o produto. Da mesma forma, avalia&ccedil;&otilde;es extremamente negativas e agressivas podem ser resultado de concorr&ecirc;ncia desleal ou insatisfa&ccedil;&atilde;o pessoal isolada.</p>
+<p>O ideal &eacute; buscar opini&otilde;es equilibradas, que reconhe&ccedil;am pontos positivos e negativos, oferecendo uma vis&atilde;o mais realista do que esperar.</p>
+<h3>Use Ferramentas e Plataformas Especializadas</h3>
+<p>Para facilitar a busca por reviews confi&aacute;veis, existem plataformas e ferramentas que agregam avalia&ccedil;&otilde;es verificadas e organizam as informa&ccedil;&otilde;es de maneira acess&iacute;vel. Um exemplo interessante &eacute; o <a href="https://melhoron.com.br/" target="_blank" rel="noopener">site reviews Melhoron</a>, que re&uacute;ne opini&otilde;es reais de consumidores sobre diversos produtos, oferecendo uma base segura para consulta antes da compra.</p>
+<p>Essas ferramentas costumam aplicar filtros para identificar avalia&ccedil;&otilde;es falsas, analisar padr&otilde;es de comportamento dos usu&aacute;rios e destacar as experi&ecirc;ncias mais relevantes, tornando o processo de compra mais transparente e seguro.</p>
+<h2>Onde Encontrar Reviews Confi&aacute;veis</h2>
+<p>Saber onde procurar &eacute; t&atilde;o importante quanto saber o que observar nas avalia&ccedil;&otilde;es. Algumas fontes s&atilde;o mais confi&aacute;veis e indicadas para quem deseja seguran&ccedil;a na hora de comprar pela internet.</p>
+<h3>Plataformas de E-commerce com Sistema de Avalia&ccedil;&atilde;o Rigoroso</h3>
+<p>Grandes marketplaces como Amazon, Mercado Livre e Submarino possuem sistemas de avalia&ccedil;&atilde;o que incentivam o consumidor a deixar feedbacks detalhados. Al&eacute;m disso, essas plataformas verificam a autenticidade das compras para evitar avalia&ccedil;&otilde;es falsas.</p>
+<p>Por&eacute;m, mesmo em grandes sites, &eacute; fundamental aplicar os crit&eacute;rios de an&aacute;lise mencionados, pois h&aacute; sempre a possibilidade de manipula&ccedil;&atilde;o.</p>
+<h3>Blogs Especializados e Sites de Compara&ccedil;&atilde;o</h3>
+<p>Blogs especializados em tecnologia, moda, beleza ou outros nichos costumam realizar testes aprofundados e publicar reviews completas, baseadas em an&aacute;lises t&eacute;cnicas e pr&aacute;ticas. Esses conte&uacute;dos geralmente s&atilde;o produzidos por profissionais ou entusiastas com conhecimento na &aacute;rea, o que aumenta a confiabilidade das informa&ccedil;&otilde;es.</p>
+<p>Sites de compara&ccedil;&atilde;o de pre&ccedil;os e produtos tamb&eacute;m agregam avalia&ccedil;&otilde;es e ajudam a visualizar diferen&ccedil;as entre modelos, funcionalidades e custos, facilitando a escolha.</p>
+<h3>Redes Sociais e V&iacute;deos de Avalia&ccedil;&otilde;es</h3>
+<p>Muitos consumidores compartilham suas experi&ecirc;ncias em redes sociais como Instagram, TikTok e YouTube. V&iacute;deos de unboxing, testes e reviews s&atilde;o especialmente &uacute;teis porque mostram o produto em uso real, permitindo uma avalia&ccedil;&atilde;o visual mais detalhada.</p>
+<p>Contudo, &eacute; importante se atentar &agrave; credibilidade do criador de conte&uacute;do e &agrave;s poss&iacute;veis parcerias comerciais que podem influenciar a opini&atilde;o apresentada.</p>
+<h3>F&oacute;runs e Comunidades Online</h3>
+<p>F&oacute;runs e grupos de discuss&atilde;o em plataformas como Reddit, Facebook e Telegram re&uacute;nem pessoas com interesses comuns que trocam informa&ccedil;&otilde;es e experi&ecirc;ncias. Nessas comunidades, &eacute; poss&iacute;vel encontrar an&aacute;lises sinceras e detalhadas, al&eacute;m de tirar d&uacute;vidas espec&iacute;ficas diretamente com usu&aacute;rios que j&aacute; adquiriram o produto.</p>
+<h2>Dicas Pr&aacute;ticas Para Avaliar Reviews Antes De Comprar</h2>
+<p>Para garantir que as avalia&ccedil;&otilde;es consultadas realmente contribuir&atilde;o para uma decis&atilde;o de compra assertiva, algumas pr&aacute;ticas simples podem ser adotadas.</p>
+<h3>Leia Diversas Avalia&ccedil;&otilde;es</h3>
+<p>N&atilde;o se limite a uma &uacute;nica review, mesmo que pare&ccedil;a muito positiva ou negativa. Leia v&aacute;rias para identificar padr&otilde;es e evitar ser influenciado por opini&otilde;es isoladas.</p>
+<h3>Preste Aten&ccedil;&atilde;o &agrave; Data da Avalia&ccedil;&atilde;o</h3>
+<p>Produtos podem passar por melhorias ou altera&ccedil;&otilde;es ao longo do tempo. Avalia&ccedil;&otilde;es muito antigas podem n&atilde;o refletir a qualidade atual do item ou do atendimento da marca.</p>
+<h3>Verifique a Relev&acirc;ncia para o Seu Uso</h3>
+<p>Cada consumidor tem necessidades diferentes. Avalia&ccedil;&otilde;es que destacam usos semelhantes aos seus s&atilde;o mais &uacute;teis para entender se o produto atender&aacute; suas expectativas.</p>
+<h3>Cuidado com Coment&aacute;rios Muito Gen&eacute;ricos</h3>
+<p>Coment&aacute;rios que dizem apenas "&oacute;timo produto" ou "n&atilde;o gostei" sem detalhes concretos t&ecirc;m pouco valor informativo. Prefira avalia&ccedil;&otilde;es que expliquem o motivo da satisfa&ccedil;&atilde;o ou insatisfa&ccedil;&atilde;o.</p>
+<h3>Utilize Ferramentas Antifraude</h3>
+<p>Alguns sites e extens&otilde;es de navegador oferecem ferramentas que identificam poss&iacute;veis avalia&ccedil;&otilde;es falsas, ajudando a filtrar conte&uacute;dos suspeitos.</p>
+<h2>O Impacto Das Reviews Confi&aacute;veis Na Experi&ecirc;ncia De Compra</h2>
+<p>A busca por avalia&ccedil;&otilde;es confi&aacute;veis n&atilde;o s&oacute; evita decep&ccedil;&otilde;es com produtos, mas tamb&eacute;m contribui para um consumo mais consciente e sustent&aacute;vel. Consumidores bem informados tendem a fazer escolhas que realmente atendem &agrave;s suas necessidades, reduzindo o desperd&iacute;cio e aumentando a satisfa&ccedil;&atilde;o geral.</p>
+<p>Al&eacute;m disso, o feedback verdadeiro dos usu&aacute;rios ajuda as empresas a melhorarem seus produtos e servi&ccedil;os, criando um ciclo positivo para todo o mercado.</p>
+<h2>Considera&ccedil;&otilde;es Finais</h2>
+<p>Comprar pela internet &eacute; uma pr&aacute;tica que exige aten&ccedil;&atilde;o e cuidado, especialmente diante da enorme quantidade de informa&ccedil;&otilde;es dispon&iacute;veis. Saber encontrar e interpretar reviews confi&aacute;veis &eacute; uma habilidade essencial para garantir que o investimento feito traga os resultados esperados.</p>
+<p>Aplicar crit&eacute;rios rigorosos, utilizar plataformas especializadas, analisar m&uacute;ltiplas opini&otilde;es e valorizar conte&uacute;dos detalhados s&atilde;o passos fundamentais para transformar a experi&ecirc;ncia de compra online em algo seguro, transparente e satisfat&oacute;rio. Dessa forma, a internet se torna n&atilde;o apenas um canal de vendas, mas um ambiente confi&aacute;vel para decis&otilde;es inteligentes e conscientes.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        <div class="gs-footer__description" style="max-width: 600px; margin: 0 auto 2rem; color: var(--text-muted); font-size: 0.95rem; font-family: var(--font-ui);">
+            Um espaço dedicado a compartilhar ideias, artigos e tutoriais. Nossa missão é entregar conteúdo de valor e com qualidade para todos os nossos leitores.
+        </div>
+        
+        
+        <div class="gs-footer__copyright">
+            @ 2026
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
