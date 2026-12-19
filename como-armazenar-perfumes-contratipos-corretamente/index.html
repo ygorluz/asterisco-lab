@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como armazenar perfumes contratipos corretamente? - Asterisco Lab</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://asteriscolab.digital/como-armazenar-perfumes-contratipos-corretamente/" />
+    
+    
+    
+    
+    <link rel="icon" href="/static/uploads/asterisco-lab-icone-favicon.webp?v=1788665402" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/static/uploads/asterisco-lab-icone-favicon.webp?v=1788665402">
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #c4170c !important;
+            --accent-hover: #9c1209 !important;
+            --accent-dark: #750d07 !important;
+        }
+    </style>
+    
+
+    <meta name="google-site-verification" content="15RAt_WE-uHgczd-m4jcbiXv-mnJW32m5AW7eCC5Rxo" />
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <img src="/static/uploads/asteriscolab_logoh-colorida-branco.png" alt="Asterisco Lab">
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Asterisco Lab
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/outros/" style="color:#ffffff;">Outros</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/analises/">Análises</a>
+        
+            <a href="/categoria/aplicativos/">Aplicativos</a>
+        
+            <a href="/categoria/fixo/">Fixo</a>
+        
+            <a href="/categoria/lancamentos/">Lançamentos</a>
+        
+            <a href="/categoria/mundo-digital/">Mundo Digital</a>
+        
+            <a href="/categoria/noticias/">Notícias</a>
+        
+            <a href="/categoria/outros/">Outros</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Como armazenar perfumes contratipos corretamente?</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/afonso-aguiar/" style="color: var(--accent-color);">Afonso Aguiar</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-11-20" style="color: var(--text-muted);">
+                        20/11/2026 03:02
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/como-armazenar-perfumes-contratipos-corretamente.webp?v=1795143738" alt="Como armazenar perfumes contratipos corretamente?">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>Manter a qualidade e a durabilidade do aroma de um perfume &eacute; essencial para que ele ofere&ccedil;a a melhor experi&ecirc;ncia olfativa poss&iacute;vel. Isso se torna ainda mais importante quando se trata de <strong>perfumes contratipos</strong>, que s&atilde;o vers&otilde;es inspiradas em fragr&acirc;ncias famosas, mas produzidas por outras marcas. Esses perfumes podem apresentar uma excelente rela&ccedil;&atilde;o custo-benef&iacute;cio, mas demandam cuidados espec&iacute;ficos para preservar suas caracter&iacute;sticas originais por mais tempo.</p>
+<p>Saber como armazenar corretamente esses produtos &eacute; fundamental para evitar que a fragr&acirc;ncia se deteriore, perca intensidade ou tenha sua composi&ccedil;&atilde;o alterada pelo contato com agentes externos. A seguir, veja um guia completo para garantir que suas fragr&acirc;ncias mantenham sua qualidade e sejam aproveitadas ao m&aacute;ximo.</p>
+<h2>Por Que O Armazenamento Adequado &Eacute; Importante?</h2>
+<p>A forma como um perfume &eacute; guardado interfere diretamente na estabilidade de sua composi&ccedil;&atilde;o qu&iacute;mica. Muitos componentes arom&aacute;ticos s&atilde;o sens&iacute;veis &agrave; luz, calor, umidade e at&eacute; mesmo ao contato com o ar, o que pode acelerar o processo de oxida&ccedil;&atilde;o e, consequentemente, alterar o cheiro original.</p>
+<p>No caso de perfume <a href="https://lab8oficial.com.br/perfume-contratipo/" target="_blank" rel="noopener">contratipo</a>, esse cuidado &eacute; especialmente relevante porque, apesar de serem inspirados em fragr&acirc;ncias conhecidas, sua f&oacute;rmula pode ter diferen&ccedil;as na concentra&ccedil;&atilde;o de ingredientes ou em sua estabilidade, tornando-os mais suscet&iacute;veis a altera&ccedil;&otilde;es quando armazenados de forma inadequada.</p>
+<p><strong>Armazenar corretamente</strong> garante:</p>
+<p>- Manuten&ccedil;&atilde;o da intensidade e da fixa&ccedil;&atilde;o da fragr&acirc;ncia;</p>
+<p>- Preserva&ccedil;&atilde;o da qualidade dos ingredientes;</p>
+<p>- Maior durabilidade do produto, evitando desperd&iacute;cios;</p>
+<p>- Prote&ccedil;&atilde;o contra contamina&ccedil;&otilde;es e altera&ccedil;&otilde;es qu&iacute;micas.</p>
+<p>---</p>
+<h2>Condi&ccedil;&otilde;es Ideais Para Guardar Perfumes</h2>
+<p>Para que um perfume mantenha suas caracter&iacute;sticas intactas, algumas condi&ccedil;&otilde;es precisam ser observadas durante o armazenamento.</p>
+<h3>Prote&ccedil;&atilde;o contra a luz</h3>
+<p>A luz, especialmente a solar, &eacute; um dos maiores inimigos do perfume. Ela pode causar rea&ccedil;&otilde;es qu&iacute;micas que degradam os compostos arom&aacute;ticos, mudando o cheiro e diminuindo a durabilidade.</p>
+<p>- <strong>Evite</strong> deixar o perfume exposto em bancadas ou prateleiras pr&oacute;ximas a janelas.</p>
+<p>- Guarde os frascos em locais escuros ou dentro da pr&oacute;pria caixa original, que costuma ser feita de material que protege contra a luz.</p>
+<p>- Arm&aacute;rios fechados s&atilde;o ideais para proteger contra a claridade.</p>
+<h3>Controle da temperatura</h3>
+<p>O calor acelerado o processo de oxida&ccedil;&atilde;o dos ingredientes, prejudicando a fragr&acirc;ncia. Por isso, a temperatura do local onde o perfume &eacute; armazenado deve ser est&aacute;vel e amena.</p>
+<p>- Evite guardar perfumes em ambientes quentes, como banheiros, devido &agrave; umidade e varia&ccedil;&otilde;es de temperatura causadas por chuveiros.</p>
+<p>- Temperaturas entre 15&ordm;C e 22&ordm;C s&atilde;o as mais recomendadas para conservar perfumes.</p>
+<p>- Armazenar na geladeira pode ser uma alternativa, desde que o ambiente seja seco e o frasco esteja bem fechado para evitar a absor&ccedil;&atilde;o de odores.</p>
+<h3>Umidade controlada</h3>
+<p>Ambientes &uacute;midos prejudicam a integridade da embalagem e podem influenciar na composi&ccedil;&atilde;o do perfume.</p>
+<p>- Evite banheiros e cozinhas para guardar seus frascos.</p>
+<p>- Prefira locais com baixa umidade e boa ventila&ccedil;&atilde;o.</p>
+<h3>Manuseio e veda&ccedil;&atilde;o</h3>
+<p>O contato excessivo com o ar acelera a oxida&ccedil;&atilde;o dos ingredientes.</p>
+<p>- Sempre mantenha a tampa do perfume bem fechada ap&oacute;s o uso.</p>
+<p>- Evite abrir o frasco desnecessariamente.</p>
+<p>- Prefira frascos com borrifadores, que minimizam o contato direto com o ar.</p>
+<p>---</p>
+<h2>Como Organizar Os Perfumes Para Facilitar O Uso E Conserva&ccedil;&atilde;o</h2>
+<p>Al&eacute;m das condi&ccedil;&otilde;es ambientais, a forma como os perfumes s&atilde;o dispostos pode ajudar na preserva&ccedil;&atilde;o.</p>
+<h3>Armazenamento em caixas ou organizadores</h3>
+<p>Utilizar caixas espec&iacute;ficas para perfumes pode proteger os frascos da luz e do p&oacute;, al&eacute;m de evitar quedas e danos.</p>
+<p>- Escolha caixas feitas de materiais opacos ou revestidas internamente para reduzir a passagem de luz.</p>
+<p>- Organizadores com divis&oacute;rias evitam o contato entre os frascos, prevenindo riscos e quebras.</p>
+<h3>Evitar locais expostos a vibra&ccedil;&otilde;es e movimenta&ccedil;&otilde;es</h3>
+<p>Vibra&ccedil;&otilde;es cont&iacute;nuas podem comprometer a integridade da fragr&acirc;ncia.</p>
+<p>- Evite guardar perfumes pr&oacute;ximos a equipamentos eletr&ocirc;nicos que vibram ou em locais sujeitos a impactos frequentes.</p>
+<p>- Prefira estantes ou gavetas fixas e est&aacute;veis.</p>
+<p>---</p>
+<h2>Cuidados Espec&iacute;ficos Para Perfumes Com Fragr&acirc;ncias Mais Delicadas</h2>
+<p>Alguns perfumes t&ecirc;m notas mais sens&iacute;veis, como florais ou c&iacute;tricos, que se deterioram mais rapidamente.</p>
+<p>- Para esses perfumes, a prote&ccedil;&atilde;o contra luz e temperatura controlada &eacute; ainda mais crucial.</p>
+<p>- Perfumes com base alco&oacute;lica mais alta tendem a evaporar mais r&aacute;pido, por isso a veda&ccedil;&atilde;o perfeita &eacute; obrigat&oacute;ria.</p>
+<p>- Se poss&iacute;vel, mantenha esses frascos em caixas herm&eacute;ticas ou compartimentos fechados para reduzir a exposi&ccedil;&atilde;o ao ar.</p>
+<p>---</p>
+<h2>Dicas Para Prolongar A Vida &Uacute;til Do Perfume</h2>
+<p>Al&eacute;m dos cuidados b&aacute;sicos de armazenamento, algumas pr&aacute;ticas simples ajudam a conservar a fragr&acirc;ncia por mais tempo.</p>
+<h3>Evite exposi&ccedil;&atilde;o ao ar</h3>
+<p>Quanto menos o perfume tiver contato com o oxig&ecirc;nio, melhor.</p>
+<p>- Ao usar o perfume, borrife diretamente na pele, evitando abrir o frasco com frequ&ecirc;ncia.</p>
+<p>- Nunca transfira o perfume para outro recipiente, a menos que seja um frasco pr&oacute;prio para isso, pois pode comprometer a composi&ccedil;&atilde;o.</p>
+<h3>Mantenha o perfume longe de produtos qu&iacute;micos</h3>
+<p>Perfumes podem reagir com produtos de limpeza, cosm&eacute;ticos ou at&eacute; mesmo com outros perfumes.</p>
+<p>- Evite armazenar frascos pr&oacute;ximos a produtos que contenham solventes ou &aacute;lcool.</p>
+<p>- Mantenha os perfumes separados de produtos de higiene pessoal para evitar contamina&ccedil;&otilde;es.</p>
+<h3>Use o perfume regularmente</h3>
+<p>Como qualquer produto org&acirc;nico, perfumes t&ecirc;m prazo de validade.</p>
+<p>- Mesmo armazenado corretamente, &eacute; indicado usar o perfume em at&eacute; 3 a 5 anos ap&oacute;s a compra.</p>
+<p>- N&atilde;o deixe o frasco parado por muito tempo, pois o tempo tamb&eacute;m pode alterar a fragr&acirc;ncia.</p>
+<p>---</p>
+<h2>Reconhecendo Sinais De Que O Perfume Est&aacute; Deteriorado</h2>
+<p>Mesmo com todos os cuidados, pode ocorrer a altera&ccedil;&atilde;o da fragr&acirc;ncia. Saber identificar esses sinais evita o uso de um produto comprometido.</p>
+<p>- Mudan&ccedil;a na cor do l&iacute;quido (escurecimento ou turva&ccedil;&atilde;o);</p>
+<p>- Altera&ccedil;&atilde;o no cheiro, que pode ficar ran&ccedil;oso, mais forte ou perder a intensidade;</p>
+<p>- Modifica&ccedil;&atilde;o na textura do l&iacute;quido, que pode ficar mais espesso ou apresentar part&iacute;culas;</p>
+<p>- Dificuldade na aplica&ccedil;&atilde;o, como borrifador entupido ou mudan&ccedil;a na press&atilde;o.</p>
+<p>Caso algum desses sintomas apare&ccedil;a, o ideal &eacute; descartar o perfume, pois o uso pode causar irrita&ccedil;&otilde;es na pele ou simplesmente n&atilde;o oferecer mais a experi&ecirc;ncia desejada.</p>
+<p>---</p>
+<h2>Considera&ccedil;&otilde;es Finais Para Conservar Sua Cole&ccedil;&atilde;o</h2>
+<p>Guardar perfumes que reproduzem fragr&acirc;ncias famosas exige aten&ccedil;&atilde;o especial para que eles mantenham sua qualidade e aroma durante todo o per&iacute;odo de uso. Controlar temperatura, umidade, exposi&ccedil;&atilde;o &agrave; luz e manuseio adequado s&atilde;o passos fundamentais para quem deseja preservar a ess&ecirc;ncia de cada frasco.</p>
+<p>Lembre-se de que o ambiente onde o perfume fica armazenado &eacute; t&atilde;o importante quanto a qualidade da fragr&acirc;ncia em si. Com pr&aacute;ticas simples e organizadas, &eacute; poss&iacute;vel garantir que o perfume ofere&ccedil;a uma experi&ecirc;ncia olfativa impec&aacute;vel e prolongada.</p>
+<p>---</p>
+<h2>Perguntas Frequentes Sobre Armazenamento De Perfumes</h2>
+<h3>Posso guardar perfumes na geladeira?</h3>
+<p>Sim, desde que o ambiente seja seco e o frasco esteja bem fechado. A geladeira ajuda a manter a temperatura est&aacute;vel e baixa, retardando a oxida&ccedil;&atilde;o. No entanto, evite locais com muita umidade dentro da geladeira para n&atilde;o comprometer a embalagem.</p>
+<h3>Armazenar perfumes no banheiro prejudica?</h3>
+<p>Sim, o banheiro costuma ter varia&ccedil;&otilde;es de temperatura e alta umidade, que aceleram a degrada&ccedil;&atilde;o da fragr&acirc;ncia e podem danificar o frasco. O ideal &eacute; guardar em locais secos e com temperatura controlada.</p>
+<h3>Perfumes em frascos transparentes duram menos?</h3>
+<p>Geralmente, sim. A luz que passa pelo vidro transparente pode alterar os compostos qu&iacute;micos da fragr&acirc;ncia. Perfumes em embalagens escuras ou opacas t&ecirc;m maior prote&ccedil;&atilde;o contra a luz.</p>
+<h3>Como saber se o perfume est&aacute; estragado?</h3>
+<p>Mudan&ccedil;as na cor, cheiro e textura s&atilde;o os principais ind&iacute;cios. Se a fragr&acirc;ncia ficou diferente ou desagrad&aacute;vel, &eacute; sinal de que o perfume est&aacute; deteriorado.</p>
+<p>---</p>
+<p>Manter suas fragr&acirc;ncias em condi&ccedil;&otilde;es ideais de armazenamento permite aproveitar cada gota do perfume com o aroma original e a fixa&ccedil;&atilde;o desejada. Com aten&ccedil;&atilde;o aos detalhes e algumas pr&aacute;ticas simples, &eacute; poss&iacute;vel prolongar a vida &uacute;til do perfume e garantir uma experi&ecirc;ncia olfativa sempre agrad&aacute;vel.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        <div class="gs-footer__description" style="max-width: 600px; margin: 0 auto 2rem; color: var(--text-muted); font-size: 0.95rem; font-family: var(--font-ui);">
+            Um espaço dedicado a compartilhar ideias, artigos e tutoriais. Nossa missão é entregar conteúdo de valor e com qualidade para todos os nossos leitores.
+        </div>
+        
+        
+        <div class="gs-footer__copyright">
+            @ 2026
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
